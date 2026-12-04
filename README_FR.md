@@ -1,6 +1,6 @@
 # Arrêts de travail maladie en France (2009–2024) : sinistralité et tarification d'une garantie IJ complémentaire
 
-*Projet personnel – Nguyen Tien Trung, Master 1 Actuariat (ISFA – Université Claude Bernard Lyon 1 / NEU), septembre–novembre 2026*
+*Nguyen Tien Trung – Master Actuariat, Institut de Science Financière et d’Assurances (ISFA), septembre–novembre 2026*
 
 *English version: [README.md](README.md)*
 
@@ -11,9 +11,9 @@ prévoyance, cette dérive pèse directement sur les garanties « incapacité te
 complémentaires). Ce projet vise à :
 
 1. décrire l'évolution de la sinistralité arrêt de travail à partir de données publiques ;
-2. mesurer l'effet de l'âge, du sexe et du temps sur la **gravité** (durée) des arrêts à l'aide d'un **GLM** ;
-3. construire une **loi de durée** des arrêts et en déduire le coût d'une **franchise** ;
-4. **tarifer** une garantie IJ complémentaire simple et tester sa sensibilité.
+2. mesurer l'effet de l'âge, du sexe et du temps sur la gravité (durée) des arrêts à l'aide d'un GLM ;
+3. construire une loi de durée des arrêts et en déduire le coût d'une franchise ;
+4. tarifer une garantie IJ complémentaire simple et tester sa sensibilité.
 
 ## 2. Données
 
@@ -31,10 +31,10 @@ Champ : régime général (salariés du privé et contractuels de la fonction pu
 
 **Points d'attention :**
 
-- les 3 jours de carence ne sont pas comptés : une « durée » est un nombre de **jours indemnisés** ;
+- les 3 jours de carence ne sont pas comptés : une « durée » est un nombre de jours indemnisés ;
 - 2020–2022 sont perturbées par la crise sanitaire, et 2024 est incomplète (Cpam de Loire-Atlantique et de Vendée) :
   ces années sont exclues de l'estimation du modèle ;
-- les fichiers ne contiennent **pas les effectifs salariés** : la fréquence par âge ne peut pas être estimée
+- les fichiers ne contiennent pas les effectifs salariés : la fréquence par âge ne peut pas être estimée
   directement (cf. limites).
 
 Contrôle de cohérence : la durée moyenne recalculée à partir des tranches retrouve exactement la durée moyenne
@@ -42,8 +42,8 @@ publiée (écart nul).
 
 ## 3. Statistiques descriptives
 
-Entre 2012 et 2023 (sexes confondus), le nombre de bénéficiaires d'au moins un arrêt augmente de **+28 %**, le
-nombre de jours indemnisés de **+40 %** et les montants versés de **+63 %** (effet volume et effet salaire).
+Entre 2012 et 2023 (sexes confondus), le nombre de bénéficiaires d'au moins un arrêt augmente de +28 %, le
+nombre de jours indemnisés de +40 % et les montants versés de +63 % (effet volume et effet salaire).
 La hausse est déjà nette avant la crise sanitaire (+20 % de jours entre 2012 et 2019).
 
 ![Évolution](figures/fig1_evolution.png)
@@ -58,7 +58,7 @@ On note $Y$ le nombre de jours indemnisés dans l'année d'une cellule (âge × 
 
 $$\log \mathbb{E}[Y] = \log E + \beta_0 + \beta_{\text{âge}} + \beta_{\text{sexe}} + \beta_{\text{tend}} \times (\text{année} - 2012)$$
 
-L'offset $\log E$ transforme le modèle en un modèle de **durée moyenne par arrêt** : il modélise la gravité, pas la fréquence. Les données étant agrégées,
+L'offset $\log E$ transforme le modèle en un modèle de durée moyenne par arrêt : il modélise la gravité, pas la fréquence. Les données étant agrégées,
 la variance excède largement la moyenne : on estime un paramètre de dispersion $\varphi$ (quasi-Poisson), qui corrige
 les écarts-types. Estimation sur 2012–2019 et 2023 (162 cellules).
 
@@ -71,11 +71,11 @@ les écarts-types. Estimation sur 2012–2019 et 2023 (162 cellules).
 | Homme (réf. femme) | 0,92 | [0,90 ; 0,93] |
 | Tendance annuelle | 1,0056 | [1,0034 ; 1,0078] |
 
-- À sexe et année donnés, un arrêt d'un salarié de 60 ans et plus dure **2,5 fois** plus longtemps qu'à 25–29 ans.
+- À sexe et année donnés, un arrêt d'un salarié de 60 ans et plus dure 2,5 fois plus longtemps qu'à 25–29 ans.
 - Les arrêts des hommes sont en moyenne 8 % plus courts.
-- À âge et sexe donnés, la durée moyenne ne progresse que de **+0,56 % par an** hors crise sanitaire (environ
-  +6 % sur 2012–2023), alors que les jours indemnisés augmentent de 40 % : la hausse vient surtout du **nombre
-  d'arrêts** (fréquence et effectifs) et du **vieillissement** de la population active, beaucoup moins de la
+- À âge et sexe donnés, la durée moyenne ne progresse que de +0,56 % par an hors crise sanitaire (environ
+  +6 % sur 2012–2023), alors que les jours indemnisés augmentent de 40 % : la hausse vient surtout du nombre
+  d'arrêts (fréquence et effectifs) et du vieillissement de la population active, beaucoup moins de la
   durée par arrêt à âge égal.
 - Ajustement : erreur relative moyenne de 4 %. Dispersion $\varphi \approx 28\,600$, ce qui confirme la nécessité du quasi-Poisson.
 
@@ -84,7 +84,7 @@ les écarts-types. Estimation sur 2012–2019 et 2023 (162 cellules).
 ## 5. Loi de durée et coût d'une franchise
 
 À partir des arrêts terminés en 2023, on obtient la survie empirique $S(d) = \mathbb{P}(D > d)$ aux bornes des tranches.
-Pour une franchise $f$ placée sur une borne, le nombre moyen de jours payés par arrêt est **exact** :
+Pour une franchise $f$ placée sur une borne, le nombre moyen de jours payés par arrêt est exact :
 
 $$\mathbb{E}\big[(D - f)_+\big] = \sum_{k \,:\, \text{tranche } k \,>\, f} p_k \, (m_k - f)$$
 
@@ -105,9 +105,9 @@ arrêts longs. La loi est très stable entre 2019 et 2023 ; les femmes ont des a
 
 ## 6. Tarification d'une garantie IJ complémentaire
 
-**Hypothèses :** garantie collective de $B$ = **20 € par jour** indemnisé par la Sécurité sociale au-delà de la franchise $f$ ;
+**Hypothèses :** garantie collective de $B$ = 20 € par jour indemnisé par la Sécurité sociale au-delà de la franchise $f$ ;
 fréquence globale = arrêts terminés en 2023 (7,66 millions) / population couverte (≈ 21 millions selon la DREES)
-≈ **0,365 arrêt par salarié et par an** ; prime pure, sans chargements ni actualisation.
+≈ 0,365 arrêt par salarié et par an ; prime pure, sans chargements ni actualisation.
 
 $$\text{Prime pure par salarié} = \text{fréquence} \times B \times \mathbb{E}\big[(D - f)_+\big]$$
 
@@ -118,8 +118,8 @@ $$\text{Prime pure par salarié} = \text{fréquence} \times B \times \mathbb{E}\
 | 90 jours | 115 | 117 |
 | 180 jours | 76 | 78 |
 
-**Sensibilités (franchise 30 jours) :** fréquence +10 % → prime +10 % ; durées +10 % → prime **+12,6 %**
-(+14,8 % avec une franchise de 90 jours). La franchise produit un **effet de levier** : une hausse des durées
+**Sensibilités (franchise 30 jours) :** fréquence +10 % → prime +10 % ; durées +10 % → prime +12,6 %
+(+14,8 % avec une franchise de 90 jours). La franchise produit un effet de levier : une hausse des durées
 renchérit davantage les garanties à franchise longue.
 
 ![Prime selon la franchise](figures/fig5_premium_by_waiting_period.png)
